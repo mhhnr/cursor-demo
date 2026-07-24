@@ -52,6 +52,9 @@ npm run serve       # Local preview at http://localhost:8080
 4. GitHub Actions runs tests → deploys to S3
 5. Jira MCP updates ticket to Done with live URL
 
-## Deferred
+## Documentation
 
-- **Teams MCP** — requires admin approval
+| Doc | Purpose |
+|-----|---------|
+| [TECHNICAL-GUIDE.md](./TECHNICAL-GUIDE.md) | How the demo works technically (flow, examples) |
+| [AGENTS.md](./AGENTS.md) | Cursor skills + MCP agent stack |
