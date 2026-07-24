@@ -6,6 +6,18 @@ describe('validateContactForm', () => {
     const result = validateContactForm({
       name: 'Jane Doe',
       email: 'jane@example.com',
+      phone: '555-0100',
+      message: 'Need access to onboarding docs',
+    });
+
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual({});
+  });
+
+  it('accepts valid input without phone', () => {
+    const result = validateContactForm({
+      name: 'Jane Doe',
+      email: 'jane@example.com',
       message: 'Need access to onboarding docs',
     });
 
@@ -42,5 +54,29 @@ describe('validateContactForm', () => {
 
     expect(result.valid).toBe(false);
     expect(result.errors.message).toMatch(/10 characters/i);
+  });
+
+  it('rejects invalid phone format', () => {
+    const result = validateContactForm({
+      name: 'Jane',
+      email: 'jane@example.com',
+      phone: 'abc',
+      message: 'Valid message here',
+    });
+
+    expect(result.valid).toBe(false);
+    expect(result.errors.phone).toMatch(/valid phone/i);
+  });
+
+  it('accepts empty optional phone', () => {
+    const result = validateContactForm({
+      name: 'Jane',
+      email: 'jane@example.com',
+      phone: '',
+      message: 'Valid message here',
+    });
+
+    expect(result.valid).toBe(true);
+    expect(result.errors.phone).toBeUndefined();
   });
 });
