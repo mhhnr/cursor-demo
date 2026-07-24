@@ -1,4 +1,4 @@
-export function validateContactForm({ name, email, message }) {
+export function validateContactForm({ name, email, message, phone }) {
   const errors = {};
 
   if (!name || !name.trim()) {
@@ -9,6 +9,10 @@ export function validateContactForm({ name, email, message }) {
     errors.email = 'Email is required';
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
     errors.email = 'Enter a valid email address';
+  }
+
+  if (phone && phone.trim() && !/^\+?[\d\s\-()]{7,}$/.test(phone.trim())) {
+    errors.phone = 'Enter a valid phone number';
   }
 
   if (!message || !message.trim()) {

@@ -5,6 +5,7 @@ test('contact form submits successfully', async ({ page }) => {
 
   await page.getByLabel('Name').fill('Demo User');
   await page.getByLabel('Email').fill('demo@example.com');
+  await page.getByLabel('Phone').fill('555-0100');
   await page.getByLabel('Message').fill('Testing the onboarding contact form.');
   await page.getByRole('button', { name: 'Submit' }).click();
 

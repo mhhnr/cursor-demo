@@ -4,7 +4,7 @@ const form = document.getElementById('contact-form');
 const success = document.getElementById('success-message');
 
 function showErrors(errors) {
-  ['name', 'email', 'message'].forEach((field) => {
+  ['name', 'email', 'phone', 'message'].forEach((field) => {
     const el = document.getElementById(`${field}-error`);
     el.textContent = errors[field] || '';
   });
@@ -17,6 +17,7 @@ form.addEventListener('submit', (event) => {
   const data = {
     name: form.name.value,
     email: form.email.value,
+    phone: form.phone.value,
     message: form.message.value,
   };
 
