@@ -10,7 +10,15 @@ Cursor SDLC demo — static Team Portal with contact form, tests, CloudFormation
 | Figma design | [Team Portal - Contact Form](https://www.figma.com/design/wBfU8eBxzKyF6tmPe60jzS/Team-Portal---Contact-Form?node-id=1-3) |
 | GitHub repo | https://github.com/mhhnr/cursor-demo |
 
-See [PREREQUISITES.md](./PREREQUISITES.md) for full setup details.
+See [PREREQUISITES.md](./PREREQUISITES.md) for setup links and [TECHNICAL-GUIDE.md](./TECHNICAL-GUIDE.md) for how everything works technically.
+
+## Agent stack
+
+Cursor skills and rules for Jira-driven changes — see [AGENTS.md](./AGENTS.md).
+
+- `.cursor/skills/jira-website-change/` — ticket → code → test → PR → Jira
+- `.cursor/skills/add-form-field/` — add/update form fields + tests
+- `.cursor/rules/sdlc-demo.mdc` — project conventions (auto-applied)
 
 ## Local development
 
