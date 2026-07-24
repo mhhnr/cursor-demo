@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Cursor SDLC demo - S3 static website + Amplify app shell
+Description: Cursor SDLC demo - S3 static website hosting
 
 Parameters:
   ProjectName:
@@ -33,24 +33,6 @@ Resources:
             Action: s3:GetObject
             Resource: !Sub '${WebsiteBucket.Arn}/*'
 
-  AmplifyApp:
-    Type: AWS::Amplify::App
-    Properties:
-      Name: !Ref ProjectName
-      Description: Cursor SDLC demo static site
-      Platform: WEB
-      CustomRules:
-        - Source: /<*>
-          Target: /index.html
-          Status: '404-200'
-
-  AmplifyBranch:
-    Type: AWS::Amplify::Branch
-    Properties:
-      AppId: !GetAtt AmplifyApp.AppId
-      BranchName: main
-      EnableAutoBuild: false
-
 Outputs:
   WebsiteBucketName:
     Description: S3 bucket for static site files
@@ -58,9 +40,3 @@ Outputs:
   WebsiteURL:
     Description: S3 website endpoint
     Value: !GetAtt WebsiteBucket.WebsiteURL
-  AmplifyAppId:
-    Description: Amplify app ID (connect GitHub repo in console if needed)
-    Value: !GetAtt AmplifyApp.AppId
-  AmplifyDefaultDomain:
-    Description: Amplify default domain for main branch
-    Value: !Sub 'https://main.${AmplifyApp.DefaultDomain}'
